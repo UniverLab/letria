@@ -298,7 +298,7 @@ mod tests {
         // already `Some`), which is the actual shape of the bug: a
         // first-page-with-any-match short-circuit made this look fixed
         // while the real failure (later pages of
-        // examples/texforge-capabilities, each carrying a section already
+        // examples/letria-capabilities, each carrying a section already
         // open from before, such as the pages the Listados chapter spills
         // onto) went uncaught.
         let pages = vec![
@@ -335,7 +335,7 @@ mod tests {
 
     #[test]
     fn line_is_section_heading_matches_dotted_numbering() {
-        // The real heading line from examples/texforge-capabilities (the
+        // The real heading line from examples/letria-capabilities (the
         // TikZ subsection of the new Diagramas chapter).
         assert!(line_is_section_heading("3.4. TikZ", "TikZ"));
     }
@@ -396,7 +396,7 @@ mod tests {
 
     #[test]
     fn line_is_section_heading_rejects_table_of_contents_line_te_d() {
-        // TF-D: the table-of-contents entry from examples/texforge-capabilities
+        // TF-D: the table-of-contents entry from examples/letria-capabilities
         // carries the same numbering prefix and title as the real heading,
         // but with dot leaders and a page number trailing it. That must not
         // match — a false match here is the same class of lie TE9 removed.
@@ -415,7 +415,7 @@ mod tests {
     #[test]
     fn page_breaks_numbered_heading_matches_and_toc_does_not_te_d() {
         // TF-D: reproduces the bug with the real lines from
-        // examples/texforge-capabilities — a table of contents listing the
+        // examples/letria-capabilities — a table of contents listing the
         // heading (with dot leaders and a page number) must not be mistaken
         // for the heading itself, which appears later as its own line.
         let pages = vec![
@@ -434,7 +434,7 @@ mod tests {
 
     #[test]
     fn line_is_section_heading_rejects_leaderless_table_of_contents_line_tf_f() {
-        // TF-F: examples/texforge-capabilities' table of contents has a
+        // TF-F: examples/letria-capabilities' table of contents has a
         // *second* shape for top-level entries — no dot leaders at all,
         // just the title then a bare page number. `d9af352` only ever
         // tested the dot-leader shape; this must be rejected too.
@@ -453,7 +453,7 @@ mod tests {
     #[test]
     fn page_breaks_leaderless_toc_entry_never_matches_tf_f() {
         // TF-F: reproduces the second bug shape with the real lines from
-        // examples/texforge-capabilities — a leaderless top-level TOC entry
+        // examples/letria-capabilities — a leaderless top-level TOC entry
         // must not be mistaken for the heading itself.
         let pages = vec![
             "Índice\n4. Matemáticas 9".to_string(),
@@ -471,7 +471,7 @@ mod tests {
 
     #[test]
     fn page_breaks_full_example_structure_tf_g() {
-        // TF-G: a seven-page fixture reproducing examples/texforge-capabilities'
+        // TF-G: a seven-page fixture reproducing examples/letria-capabilities'
         // actual structure — TOC page mixing both TOC shapes (leaderless
         // top-level entries, dot-leader subsection entries), then the real
         // per-page content including the garbled letter-spaced text that
@@ -594,7 +594,7 @@ mod tests {
     #[test]
     fn page_breaks_defect_2_regression_heading_preceded_by_diagram_junk() {
         // Regression for defect 2: `3.3. D2` is a real heading line from
-        // examples/texforge-capabilities, but it is preceded by the garbled
+        // examples/letria-capabilities, but it is preceded by the garbled
         // letter-spaced text `pdf-extract` produces for the Mermaid diagram
         // rendered at the top of that page ("U s u a r i o ...", the
         // literal extracted text of Figura 1). The buggy code required a

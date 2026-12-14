@@ -1,7 +1,7 @@
 % Capitulo 3: los cuatro diagramas, cada uno con pie, etiqueta y referencia.
 \section{Diagramas}\label{sec:diagramas}
 
-texforge compone diagramas descritos como texto dentro del propio fuente,
+letria compone diagramas descritos como texto dentro del propio fuente,
 sin Inkscape, sin Node y sin binarios externos: al compilar, cada entorno se
 compone en Rust puro y el resultado entra al PDF como una figura más.
 Los tres motores entienden las mismas opciones --- \texttt{width},
@@ -14,44 +14,44 @@ llega hasta donde cada motor la deja elegir.
 \subsection{Mermaid}
 
 La figura~\ref{fig:secuencia} muestra la secuencia de una compilación: el
-usuario pide el PDF, texforge valida el fuente y, si hay diagramas, los
+usuario pide el PDF, letria valida el fuente y, si hay diagramas, los
 envía al motor de composición dentro de un bucle antes de producir el
 resultado. El lenguaje es Mermaid~\cite{mermaid}, el de los diagramas de
 secuencia y de flujo que ya se escriben en la documentación técnica: los
 participantes se declaran con una palabra, los mensajes con flechas y el
 texto de cada flecha viaja sobre ella sin sintaxis adicional.
 
-\begin{mermaid}[width=0.9\linewidth, caption={Secuencia de compilación con texforge}, label={fig:secuencia}, pos=H]
+\begin{mermaid}[width=0.9\linewidth, caption={Secuencia de compilación con letria}, label={fig:secuencia}, pos=H]
   sequenceDiagram
   autonumber
   actor Usuario
-  participant texforge
+  participant letria
   participant Validador
   participant Motor
-  Usuario->>texforge: texforge build
-  activate texforge
-  texforge->>Validador: analiza el fuente
+  Usuario->>letria: letria build
+  activate letria
+  letria->>Validador: analiza el fuente
   activate Validador
-  Validador-->>texforge: fuente válido
+  Validador-->>letria: fuente válido
   deactivate Validador
   alt hay diagramas
-  texforge->>Motor: prepara el motor
+  letria->>Motor: prepara el motor
   activate Motor
   loop cada diagrama
-  texforge->>Motor: renderiza diagrama
-  Motor-->>texforge: figura lista
+  letria->>Motor: renderiza diagrama
+  Motor-->>letria: figura lista
   end
-  Motor-->>texforge: motor libre
+  Motor-->>letria: motor libre
   deactivate Motor
   else sin diagramas
-  Note over texforge,Motor: compila directo
+  Note over letria,Motor: compila directo
   end
-  texforge->>Motor: compone el PDF
+  letria->>Motor: compone el PDF
   activate Motor
-  Motor-->>texforge: PDF final
+  Motor-->>letria: PDF final
   deactivate Motor
-  texforge-->>Usuario: build/ listo
-  deactivate texforge
+  letria-->>Usuario: build/ listo
+  deactivate letria
 \end{mermaid}
 
 \subsubsection{El mismo diagrama en los cuatro preajustes}
@@ -65,132 +65,132 @@ secuencia se repite abajo, figuras \ref{fig:secuencia-editorial},
   sequenceDiagram
   autonumber
   actor Usuario
-  participant texforge
+  participant letria
   participant Validador
   participant Motor
-  Usuario->>texforge: texforge build
-  activate texforge
-  texforge->>Validador: analiza el fuente
+  Usuario->>letria: letria build
+  activate letria
+  letria->>Validador: analiza el fuente
   activate Validador
-  Validador-->>texforge: fuente válido
+  Validador-->>letria: fuente válido
   deactivate Validador
   alt hay diagramas
-  texforge->>Motor: prepara el motor
+  letria->>Motor: prepara el motor
   activate Motor
   loop cada diagrama
-  texforge->>Motor: renderiza diagrama
-  Motor-->>texforge: figura lista
+  letria->>Motor: renderiza diagrama
+  Motor-->>letria: figura lista
   end
-  Motor-->>texforge: motor libre
+  Motor-->>letria: motor libre
   deactivate Motor
   else sin diagramas
-  Note over texforge,Motor: compila directo
+  Note over letria,Motor: compila directo
   end
-  texforge->>Motor: compone el PDF
+  letria->>Motor: compone el PDF
   activate Motor
-  Motor-->>texforge: PDF final
+  Motor-->>letria: PDF final
   deactivate Motor
-  texforge-->>Usuario: build/ listo
-  deactivate texforge
+  letria-->>Usuario: build/ listo
+  deactivate letria
 \end{mermaid}
 
 \begin{mermaid}[style=monochrome, width=0.62\linewidth, caption={\texttt{monochrome}: solo grises, para blanco y negro}, label={fig:secuencia-monochrome}, pos=t]
   sequenceDiagram
   autonumber
   actor Usuario
-  participant texforge
+  participant letria
   participant Validador
   participant Motor
-  Usuario->>texforge: texforge build
-  activate texforge
-  texforge->>Validador: analiza el fuente
+  Usuario->>letria: letria build
+  activate letria
+  letria->>Validador: analiza el fuente
   activate Validador
-  Validador-->>texforge: fuente válido
+  Validador-->>letria: fuente válido
   deactivate Validador
   alt hay diagramas
-  texforge->>Motor: prepara el motor
+  letria->>Motor: prepara el motor
   activate Motor
   loop cada diagrama
-  texforge->>Motor: renderiza diagrama
-  Motor-->>texforge: figura lista
+  letria->>Motor: renderiza diagrama
+  Motor-->>letria: figura lista
   end
-  Motor-->>texforge: motor libre
+  Motor-->>letria: motor libre
   deactivate Motor
   else sin diagramas
-  Note over texforge,Motor: compila directo
+  Note over letria,Motor: compila directo
   end
-  texforge->>Motor: compone el PDF
+  letria->>Motor: compone el PDF
   activate Motor
-  Motor-->>texforge: PDF final
+  Motor-->>letria: PDF final
   deactivate Motor
-  texforge-->>Usuario: build/ listo
-  deactivate texforge
+  letria-->>Usuario: build/ listo
+  deactivate letria
 \end{mermaid}
 
 \begin{mermaid}[style=technical, width=0.62\linewidth, caption={\texttt{technical}: trazo uniforme, sin rellenos}, label={fig:secuencia-technical}, pos=t]
   sequenceDiagram
   autonumber
   actor Usuario
-  participant texforge
+  participant letria
   participant Validador
   participant Motor
-  Usuario->>texforge: texforge build
-  activate texforge
-  texforge->>Validador: analiza el fuente
+  Usuario->>letria: letria build
+  activate letria
+  letria->>Validador: analiza el fuente
   activate Validador
-  Validador-->>texforge: fuente válido
+  Validador-->>letria: fuente válido
   deactivate Validador
   alt hay diagramas
-  texforge->>Motor: prepara el motor
+  letria->>Motor: prepara el motor
   activate Motor
   loop cada diagrama
-  texforge->>Motor: renderiza diagrama
-  Motor-->>texforge: figura lista
+  letria->>Motor: renderiza diagrama
+  Motor-->>letria: figura lista
   end
-  Motor-->>texforge: motor libre
+  Motor-->>letria: motor libre
   deactivate Motor
   else sin diagramas
-  Note over texforge,Motor: compila directo
+  Note over letria,Motor: compila directo
   end
-  texforge->>Motor: compone el PDF
+  letria->>Motor: compone el PDF
   activate Motor
-  Motor-->>texforge: PDF final
+  Motor-->>letria: PDF final
   deactivate Motor
-  texforge-->>Usuario: build/ listo
-  deactivate texforge
+  letria-->>Usuario: build/ listo
+  deactivate letria
 \end{mermaid}
 
 \begin{mermaid}[style=default, width=0.62\linewidth, caption={\texttt{default}: el aspecto nativo del motor}, label={fig:secuencia-default}, pos=t]
   sequenceDiagram
   autonumber
   actor Usuario
-  participant texforge
+  participant letria
   participant Validador
   participant Motor
-  Usuario->>texforge: texforge build
-  activate texforge
-  texforge->>Validador: analiza el fuente
+  Usuario->>letria: letria build
+  activate letria
+  letria->>Validador: analiza el fuente
   activate Validador
-  Validador-->>texforge: fuente válido
+  Validador-->>letria: fuente válido
   deactivate Validador
   alt hay diagramas
-  texforge->>Motor: prepara el motor
+  letria->>Motor: prepara el motor
   activate Motor
   loop cada diagrama
-  texforge->>Motor: renderiza diagrama
-  Motor-->>texforge: figura lista
+  letria->>Motor: renderiza diagrama
+  Motor-->>letria: figura lista
   end
-  Motor-->>texforge: motor libre
+  Motor-->>letria: motor libre
   deactivate Motor
   else sin diagramas
-  Note over texforge,Motor: compila directo
+  Note over letria,Motor: compila directo
   end
-  texforge->>Motor: compone el PDF
+  letria->>Motor: compone el PDF
   activate Motor
-  Motor-->>texforge: PDF final
+  Motor-->>letria: PDF final
   deactivate Motor
-  texforge-->>Usuario: build/ listo
-  deactivate texforge
+  letria-->>Usuario: build/ listo
+  deactivate letria
 \end{mermaid}
 
 El preajuste \texttt{editorial} sirve para documentos que se leen en pantalla
@@ -215,14 +215,14 @@ produce el PDF. El motor de composición es Rust puro: no dibuja cajas de
 sus nodos y la leyenda, no por un recuadro. Cada nodo nombra una pieza y las
 flechas marcan dependencias.
 
-\begin{graphviz}[width=1.0\linewidth, caption={Arquitectura de texforge: interfaz, preprocesador y salida}, label={fig:arquitectura}, pos=H]
+\begin{graphviz}[width=1.0\linewidth, caption={Arquitectura de letria: interfaz, preprocesador y salida}, label={fig:arquitectura}, pos=H]
   digraph Arquitectura {
     rankdir=LR
     node [style=filled, fillcolor=linen, color=sienna, fontsize=14]
     edge [color=sienna, fontsize=12]
 
     subgraph front {
-      CLI [label="texforge CLI", shape=box, fillcolor=antiquewhite]
+      CLI [label="letria CLI", shape=box, fillcolor=antiquewhite]
     }
 
     subgraph pre {
@@ -288,15 +288,15 @@ arista a trazos marca el paso de verificación.
       shape: document
       class: etapa
     }
-    revisar: "Revisar\ntexforge check" {
+    revisar: "Revisar\nletria check" {
       shape: rectangle
       class: etapa
     }
-    componer: "Componer\ntexforge build" {
+    componer: "Componer\nletria build" {
       shape: hexagon
       class: etapa
     }
-    inspeccionar: "Inspeccionar\ntexforge pdf info" {
+    inspeccionar: "Inspeccionar\nletria pdf info" {
       shape: rectangle
       class: etapa
     }
@@ -330,7 +330,7 @@ arista a trazos marca el paso de verificación.
 
 \begin{notebox}
   Los tres entornos aceptan \texttt{label=} con o sin \texttt{caption}, y
-  \texttt{texforge check} resuelve \texttt{\textbackslash ref} contra esas
+  \texttt{letria check} resuelve \texttt{\textbackslash ref} contra esas
   etiquetas. Si una figura pierde su etiqueta, el error aparece antes de
   compilar, no como una referencia sin resolver en el PDF.
 \end{notebox}

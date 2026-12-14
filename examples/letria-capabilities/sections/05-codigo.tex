@@ -1,7 +1,7 @@
 % Capitulo 5: listados de codigo en los cuatro estilos, mas ink.
 \section{Listados de código}\label{sec:codigo}
 
-texforge resalta el código fuente durante la compilación: cada bloque
+letria resalta el código fuente durante la compilación: cada bloque
 \texttt{code} se reescribe sobre la copia de compilación y solo necesita
 \texttt{color.sty}, sin \texttt{listings} ni \texttt{minted}. El lenguaje se
 indica con \texttt{lang} y la numeración con \texttt{numbers}. El tema de
@@ -62,9 +62,9 @@ cada carácter se escapa antes de llegar al motor.
 #!/usr/bin/env bash
 set -euo pipefail
 
-texforge build
-texforge pdf info
-texforge clean
+letria build
+letria pdf info
+letria clean
 \end{code}
 
 \subsection{TOML}
@@ -84,7 +84,7 @@ style = "light"
 El listado~\ref{lst:archivo} no está escrito en el \texttt{.tex}: se lee
 del guion \texttt{scripts/stats.py} con \texttt{file} y un rango con
 \texttt{lines}. Los números son los del archivo, y un archivo ausente o un
-rango inválido fallan la compilación y \texttt{texforge check}.
+rango inválido fallan la compilación y \texttt{letria check}.
 
 \begin{code}[lang=python, file=scripts/stats.py, lines=5-24, numbers=true, caption={Funciones leídas del archivo}, label={lst:archivo}]
 \end{code}

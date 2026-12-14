@@ -21,7 +21,7 @@ type = "terminal"
 [[sources]]
 id = "pdf"
 type = "browser"
-url = "file:///home/jheisonmblivecom/Projects/UniverLab/texforge/examples/texforge-capabilities/texforge-capabilities.pdf"
+url = "file:///home/jheisonmblivecom/Projects/UniverLab/texforge/examples/letria-capabilities/letria-capabilities.pdf"
 
 [layout]
 width = 1440
@@ -48,7 +48,7 @@ x = 0
 y = 0
 width = 1440
 height = 1080
-url = "file:///home/jheisonmblivecom/Projects/UniverLab/texforge/examples/texforge-capabilities/texforge-capabilities.pdf"
+url = "file:///home/jheisonmblivecom/Projects/UniverLab/texforge/examples/letria-capabilities/letria-capabilities.pdf"
 reveal_at = 262.448
 
 [[timeline]]

@@ -274,7 +274,7 @@ fn capabilities_outline_resolves_exact_pages_and_nesting() {
     assert_eq!(
         entries[0],
         PdfOutlineEntry {
-            title: "Qué es texforge".into(),
+            title: "Qué es letria".into(),
             page: 3,
             level: 0,
             dest: Some("section.1".into()),

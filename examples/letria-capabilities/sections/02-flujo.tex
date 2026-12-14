@@ -1,36 +1,36 @@
 % Capitulo 2: flujo de trabajo y comandos, con la tabla de comandos.
 \section{El flujo de trabajo}\label{sec:flujo}
 
-Un proyecto texforge es un directorio con un \texttt{project.toml} que nombra
-la entrada y la bibliografía. Se empieza con \texttt{texforge new
-  mi-documento}, que genera el esqueleto, o con \texttt{texforge init} dentro
+Un proyecto letria es un directorio con un \texttt{project.toml} que nombra
+la entrada y la bibliografía. Se empieza con \texttt{letria new
+  mi-documento}, que genera el esqueleto, o con \texttt{letria init} dentro
 de un proyecto \LaTeX{} existente, que detecta el \texttt{main.tex} y la
 bibliografía y escribe el \texttt{project.toml} por ti. A partir de ahí
 el ciclo es corto: escribir, revisar con \texttt{check}, formatear con
-\texttt{fmt} y componer con \texttt{build}. \texttt{texforge clean} retira el
+\texttt{fmt} y componer con \texttt{build}. \texttt{letria clean} retira el
 directorio \texttt{build/} cuando quieres empezar la composición desde
-cero, y \texttt{texforge outline} muestra el árbol de secciones del
+cero, y \texttt{letria outline} muestra el árbol de secciones del
 documento para comprobar la estructura sin abrir el PDF.
 
 \subsection{Inspeccionar el resultado}
 
 Componer no es el último paso: el PDF también se lee desde la terminal.
-\texttt{texforge pdf text} vuelca el texto tal como lo vería un lector de
+\texttt{letria pdf text} vuelca el texto tal como lo vería un lector de
 pantalla o un sistema de selección de personal, con las ligaduras
 normalizadas y las palabras partidas al final de línea ya reunidas, así
-que es la prueba real de accesibilidad del documento. \texttt{texforge pdf
+que es la prueba real de accesibilidad del documento. \texttt{letria pdf
   info} informa de las páginas, de las fuentes y de si van embebidas, y de
-los metadatos que viajarán con el archivo. \texttt{texforge pdf pages}
+los metadatos que viajarán con el archivo. \texttt{letria pdf pages}
 dice qué sección abre cada página en un formato pensado para comparar
-compilaciones línea a línea, y \texttt{texforge pdf check} comprueba que
+compilaciones línea a línea, y \texttt{letria pdf check} comprueba que
 cada palabra significativa del fuente haya sobrevivido a la composición:
 si una ligadura o una codificación se come una palabra, el aviso aparece
 aquí y no en la imprenta. Para mirar el resultado con los ojos,
-\texttt{texforge preview} convierte el PDF en imágenes sin salir de la
-terminal. Y cuando el corrector duda de una palabra, \texttt{texforge spell}
+\texttt{letria preview} convierte el PDF en imágenes sin salir de la
+terminal. Y cuando el corrector duda de una palabra, \texttt{letria spell}
 decide: las palabras personales, como apellidos o tecnologías, se aceptan
 una vez para todos los proyectos, y las de un documento concreto se guardan
-con \texttt{-{}-local} en el propio proyecto, en \texttt{.texforge/spell-words}.
+con \texttt{-{}-local} en el propio proyecto, en \texttt{.letria/spell-words}.
 La lista de este documento, sin ir más lejos, guarda los nombres de las
 herramientas y los términos técnicos que el diccionario no trae, para que
 \texttt{check} revise prosa y no vocabulario.
@@ -46,7 +46,7 @@ diagnóstico y lectura del PDF.
 
 \begin{table}[H]
   \centering
-  \caption{Comandos de texforge, con las novedades de la versión 1.0}
+  \caption{Comandos de letria, con las novedades de la versión 1.0}
   \label{tab:comandos}
   \begin{tabularx}{\linewidth}{@{}lX@{}}
     \toprule
@@ -56,7 +56,7 @@ diagnóstico y lectura del PDF.
     \texttt{template add} & Añade una carpeta local como plantilla, con \texttt{-{}-force} para reemplazarla. \\
     \texttt{skill} & Muestra la destreza de agente que viaja dentro del binario. \\
     \texttt{doctor} & Diagnostica el entorno y actualiza el Tectonic gestionado; avisa si el de \texttt{PATH} es más viejo. \\
-    \texttt{update} & Actualiza texforge verificando la firma minisign del paquete. \\
+    \texttt{update} & Actualiza letria verificando la firma minisign del paquete. \\
     \texttt{outline} & Muestra el árbol de secciones del documento. \\
     \texttt{pdf text} & Imprime el texto del PDF como lo vería un lector o un sistema de selección. \\
     \texttt{pdf info} & Informa de páginas, fuentes embebidas y metadatos. \\
@@ -80,13 +80,13 @@ diagnóstico y lectura del PDF.
   PDF; ahora se inspeccionan desde la terminal.
 \end{novabox}
 
-Revisar antes de componer ahorra tiempo. \texttt{texforge check} encuentra
+Revisar antes de componer ahorra tiempo. \texttt{letria check} encuentra
 archivos \texttt{\textbackslash input} que faltan, imágenes ausentes,
 citas sin entrada en el \texttt{.bib} y pares \texttt{\textbackslash ref} y
 \texttt{\textbackslash label} rotos, incluidos los \texttt{label=} de los
 diagramas. El corrector ortográfico respeta el idioma declarado con
-\texttt{babel} y acepta el vocabulario propio con \texttt{texforge spell}:
+\texttt{babel} y acepta el vocabulario propio con \texttt{letria spell}:
 las palabras personales viven en el diccionario global y las de un documento
-concreto se guardan con \texttt{-{}-local} en el proyecto. \texttt{texforge
+concreto se guardan con \texttt{-{}-local} en el proyecto. \texttt{letria
   fmt} deja la indentación y los \texttt{.bib} en forma canónica, y
 \texttt{fmt -{}-check} lo verifica en integración continua sin tocar nada.

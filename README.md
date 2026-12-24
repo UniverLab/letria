@@ -44,14 +44,16 @@ Letria was called TeXForge until 1.0.1.
 **Linux / macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | sh
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.ps1 | iex
+irm https://install.univerlab.org/letria.ps1 | iex
 ```
+
+Both addresses redirect to the install scripts in [this repository](https://github.com/UniverLab/letria/tree/main/scripts).
 
 This downloads and installs `letria`. No Rust toolchain required. Tectonic (the LaTeX engine) is installed automatically on first build. For 1.x releases both installers verify the minisign signature of `SHA256SUMS.txt` and need `minisign` on `PATH` (`apt install minisign` / `brew install minisign` / `scoop install minisign`) or `SKIP_SIGNATURE=1` to skip that check.
 
@@ -59,15 +61,15 @@ You can customize the install:
 
 ```bash
 # Pin a specific version
-VERSION=0.1.0 curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | VERSION=0.1.0 sh
 
 # Install to a custom directory
-INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | INSTALL_DIR=/usr/local/bin sh
 ```
 
 ```powershell
 # Pin a specific version (PowerShell)
-$env:VERSION="0.1.0"; irm https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.ps1 | iex
+$env:VERSION="0.1.0"; irm https://install.univerlab.org/letria.ps1 | iex
 ```
 
 ### Via cargo

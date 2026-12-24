@@ -21,12 +21,12 @@ Este texto viaja dentro del binario: `letria skill` imprime exactamente esta ver
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.ps1 | iex
+irm https://install.univerlab.org/letria.ps1 | iex
 ```
 
 ```bash

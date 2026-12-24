@@ -11,14 +11,16 @@ order: 2
 **Linux / macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | sh
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.ps1 | iex
+irm https://install.univerlab.org/letria.ps1 | iex
 ```
+
+Both addresses redirect to the install scripts in [this repository](https://github.com/UniverLab/letria/tree/main/scripts).
 
 This downloads a precompiled binary — no Rust toolchain required. Tectonic
 (the LaTeX engine) is installed automatically on first build.
@@ -27,15 +29,15 @@ The installer accepts environment variables:
 
 ```bash
 # Pin a specific version
-VERSION=0.1.0 curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | VERSION=0.1.0 sh
 
 # Install to a custom directory
-INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+curl -fsSL https://install.univerlab.org/letria | INSTALL_DIR=/usr/local/bin sh
 ```
 
 ```powershell
 # Pin a specific version (PowerShell)
-$env:VERSION="0.1.0"; irm https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.ps1 | iex
+$env:VERSION="0.1.0"; irm https://install.univerlab.org/letria.ps1 | iex
 ```
 
 ## Via cargo

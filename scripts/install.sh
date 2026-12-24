@@ -1,6 +1,6 @@
 #!/bin/sh
 # install.sh — download and install letria from GitHub Releases
-# Usage: curl -fsSL https://raw.githubusercontent.com/UniverLab/letria/main/scripts/install.sh | sh
+# Usage: curl -fsSL https://install.univerlab.org/letria | sh
 set -eu
 
 REPO="UniverLab/letria"
